@@ -286,10 +286,14 @@ sudo dnf install mesa-vulkan-drivers vulkan-loader mesa-libGLU libva-utils
 
 #### AMD (Video Acceleration):
 
-Replace defaults with freeworld for full codec support (H.264/HEVC):
+Install the freeworld VA-API driver for full codec support (H.264/HEVC). Since Fedora 44 the `mesa-va-drivers` sub-package no longer exists (VA-API moved back into `mesa-dri-drivers`), so `dnf swap` fails — install the RPM Fusion package alongside instead:
 ```bash
-sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld mesa-vdpau-drivers mesa-vdpau-drivers-freeworld
+sudo dnf install -y mesa-va-drivers-freeworld
+# 32-bit (Steam/Wine):
+sudo dnf install -y mesa-va-drivers-freeworld.i686
 ```
+
+> On Fedora 43 and older use: `sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld`
 
 #### Intel (Video Acceleration)
 
@@ -326,7 +330,7 @@ sudo dnf update @multimedia --setopt="install_weak_deps=False" --exclude=Package
 Optional sound/video group (apps/plugins)
 
 ```bash
-sudo dnf groupupdate sound-and-video
+sudo dnf group install sound-and-video
 ```
 
 ---
@@ -356,7 +360,7 @@ Install the Cisco codec and enable it:
 ```bash
 sudo dnf install -y openh264 gstreamer1-plugin-openh264 mozilla-openh264
 
-sudo dnf config-manager --set-enabled fedora-cisco-openh264
+sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1
 sudo dnf update -y
 ```
 
